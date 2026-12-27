@@ -1,0 +1,237 @@
+import type { Achado, Citacao, Frase, Ideia, Oculto, Tom } from "./tipos"
+
+export const FRASES: Frase[] = [
+  { d: 63, lado: -3.4, texto: "Meses depois", sub: "Pedir ajuda para escrever virou costume" },
+  { d: 92, lado: 3.2, texto: "Nenhuma placa indica o limite", sub: "Para Sartre, não existe sinal que decida por você" },
+  { d: 121, lado: -3.4, texto: "Cada objeto nasce com uma função", sub: "Sartre dizia que com as pessoas é diferente" },
+  { d: 147, pe: -6, lado: 3.2, texto: "Qual destas frases é sua?", sub: "Depois de tantas cartas, já não é fácil reconhecer" },
+  { d: 176, lado: 0, texto: "“A ferramenta escreve melhor”", sub: "Essa frase descreve um fato ou serve de desculpa?" },
+  { d: 196, lado: 0, texto: "Ninguém puxa os seus fios", sub: "Para Sartre, até aceitar uma sugestão é uma escolha" },
+  { d: 229, lado: 0, texto: "Alguém está olhando?", sub: "A ferramenta responde, mas é diante de outra pessoa que você se vê" },
+  { d: 288, lado: 3.2, texto: "Cada escolha fecha alguns caminhos", sub: "E mostra um pouco de quem você está sendo" },
+  { d: 337, lado: -3.4, texto: "Você encontra sua amiga", sub: "Sem tela, sem rascunho e sem tempo para reescrever" },
+  { d: 403, lado: 0, texto: "Ninguém viu a mudança", sub: "Ela aconteceu aos poucos, uma carta de cada vez" },
+  { d: 424, lado: 0, texto: "Quanto de você ficou?", sub: "E quanto você quer que fique?" },
+]
+
+export const OCULTOS: Oculto[] = [
+  [72, 3.6, 4.4, 0.8, "só desta vez?"],
+  [86, -3.6, 4.6, 0.8, "ou toda vez?"],
+  [116, 3.4, 5.6, 0.9, "escrevo tão mal assim?"],
+  [164, -3.6, 5, 0.9, "a culpa é da ferramenta?"],
+  [184, 3.6, 5.4, 0.9, "se todos usam, uso?"],
+  [207, 3.4, 5.6, 0.9, "alguém me viu?"],
+  [221, -3.4, 5.6, 0.9, "posso errar aqui?"],
+  [273, -4.6, 3.6, 0.9, "aceito?"],
+  [281, 4.6, 4.2, 0.9, "mudo?"],
+  [298, -4.6, 4.6, 0.9, "recomeço?"],
+  [364, 4.2, 4.6, 0.9, "como falo sem tela?"],
+  [402, 4.6, 5.4, 0.9, "quem escolheu?"],
+]
+
+export const ACHADOS: Achado[] = [
+  {
+    d: 76,
+    lado: 1.7,
+    y: 1.6,
+    m: 0,
+    som: 7,
+    nome: "A placa vazia",
+    titulo: "Escolher a quem perguntar",
+    texto: [
+      "Um aluno pediu conselho a Sartre. Ao contar o caso, Sartre diz que escolher o conselheiro já é se comprometer, porque a pessoa sabe, mais ou menos, o que vai ouvir.",
+      "pedir ajuda a um irmão, a um padre ou a uma inteligência artificial já diz alguma coisa sobre a resposta que virá. O jeito de pedir diz mais ainda. “Escreva algo bonito” e “me ajude a lembrar dele” levam a cartas diferentes.",
+    ],
+    outro: "às vezes, a gente não procura uma resposta. Procura companhia para pensar, e a escolha só vem depois.",
+    fonte: "Sartre, O Existencialismo é um Humanismo, 1946",
+  },
+  {
+    d: 107,
+    lado: -1.9,
+    y: 2,
+    m: 1,
+    som: 2,
+    nome: "O corta-papel",
+    titulo: "Feito para quê?",
+    texto: [
+      "Quem fabrica um corta-papel já sabe para que ele serve. Com as pessoas, diz Sartre, é o contrário: primeiro existimos, e só depois nos definimos pelo que fazemos.",
+      "“eu não sei consolar” soa como defeito de fábrica. Para Sartre, seria só um retrato do que você fez até hoje. E o retrato muda, porque a próxima carta também conta.",
+    ],
+    outro: "ninguém começa do zero. Família, língua e época já estavam aqui, e pesam no que cada pessoa consegue fazer.",
+    fonte: "Sartre, O Existencialismo é um Humanismo, 1946",
+  },
+  {
+    d: 134,
+    lado: 1.9,
+    y: 1.6,
+    m: "gaveta",
+    som: 7,
+    nome: "A gaveta",
+    titulo: "As cartas antigas",
+    texto: [
+      "Para Sartre, ninguém nasce covarde nem herói. A pessoa se faz assim pelo que faz, e sempre pode mudar.",
+      "abra a gaveta das cartas antigas. O seu jeito se fez ali, com erros e piadas. O texto de hoje não tem erro nenhum. Se o seu jeito sumiu junto, foi escolha ou costume?",
+    ],
+    outro: "todo mundo muda de letra, de gosto e de voz. Escrever diferente de antes pode ser só amadurecer.",
+    fonte: "Sartre, O Existencialismo é um Humanismo, 1946",
+  },
+  {
+    d: 158,
+    lado: 1.9,
+    y: 1.9,
+    m: 2,
+    som: 6,
+    nome: "A bandeja",
+    titulo: "Fingir que não escolheu",
+    texto: [
+      "Sartre descreve um garçom de gestos exatos demais, como se fosse só garçom e nada além disso. Chama de má-fé esse jeito de esconder de si mesmo a própria liberdade.",
+      "dizer “foi a ferramenta que escreveu” pode funcionar do mesmo jeito. A frase é verdadeira e esconde uma parte: alguém leu, aceitou e enviou.",
+    ],
+    outro:
+      "citar a ferramenta pode ser franqueza. Quem diz “tive ajuda da ferramenta e decidi enviar” conta como foi e assume a escolha.",
+    fonte: "Sartre, O Ser e o Nada, parte 1, capítulo 2",
+  },
+  {
+    d: 210,
+    lado: -1.8,
+    y: 1.8,
+    m: 3,
+    som: 4,
+    nome: "A fechadura",
+    titulo: "O olhar do outro",
+    texto: [
+      "Sartre descreve alguém que espia por uma fechadura e ouve passos no corredor. Na hora, sente vergonha, porque passa a se ver pelos olhos de quem chega.",
+      "diante da ferramenta, dá para tentar e errar sem vergonha, e esse conforto ajuda a começar. Mas é quando sua amiga lê que alguém de verdade vê você.",
+    ],
+    outro: "sem ninguém olhando também se aprende. Um ensaio sem vergonha pode preparar uma conversa que você ainda vai ter.",
+    fonte: "Sartre, O Ser e o Nada, parte 3, capítulo 1",
+  },
+  {
+    d: 262,
+    lado: 1.9,
+    y: 2,
+    m: 4,
+    som: 1,
+    nome: "A bússola",
+    titulo: "Aceitar também é escolher",
+    texto: [
+      "Para Sartre, não dá para deixar de escolher. Quem não decide também fez uma escolha: a de deixar acontecer.",
+      "a ferramenta sugere, e você aceita sem mudar nada. Pelo argumento de Sartre, a sugestão veio dela, mas a decisão de enviar é sua, com tudo o que a carta diz.",
+    ],
+    outro:
+      "a escolha não pesa igual para todos. Para quem tem dislexia ou escreve em outra língua, a ajuda pode ser o que torna a carta possível.",
+    fonte: "Sartre, O Existencialismo é um Humanismo, 1946",
+  },
+  {
+    d: 311,
+    lado: -1.8,
+    y: 2,
+    m: 5,
+    som: 5,
+    nome: "O balão",
+    titulo: "O aperto da folha vazia",
+    texto: [
+      "Sartre chama de angústia o que sentimos ao perceber que a escolha depende de nós. É diferente do medo, que vem de um perigo lá fora.",
+      "você tenta escrever sem ajuda e sente um aperto. Pode ser só falta de prática. Pode ser também a descoberta de que ninguém vai decidir por você o que dizer à sua amiga.",
+    ],
+    outro: "nem todo aperto ensina alguma coisa. Se a ajuda poupa uma hora, e essa hora vira uma visita, sua amiga ganha.",
+    fonte: "Sartre, O Ser e o Nada, parte 1, capítulo 1",
+  },
+  {
+    d: 352,
+    lado: 1.9,
+    y: 1.9,
+    m: 6,
+    som: 8,
+    nome: "O espelho",
+    titulo: "E se todos escrevessem assim?",
+    texto: [
+      "Para Sartre, cada escolha mostra também como a pessoa acha que todos deveriam viver. Por isso, sugere perguntar: e se todos fizessem o mesmo?",
+      "se toda carta de luto tivesse essa ajuda, mais gente conseguiria escrever. E quem recebe talvez passasse a duvidar de todas. Você escolheria esse mundo?",
+    ],
+    outro: "talvez a dúvida passe com o tempo. Quase ninguém estranha um cartão que já vem com a mensagem impressa.",
+    fonte: "Sartre, O Existencialismo é um Humanismo, 1946",
+  },
+  {
+    d: 404,
+    lado: -1.7,
+    y: 2.7,
+    m: 7,
+    som: 7,
+    nome: "O lápis",
+    titulo: "Você se desenha",
+    texto: [
+      "Para Sartre, uma pessoa é o conjunto do que faz. Um talento que nunca virou ato não conta nessa soma.",
+      "pedir ajuda, recusar ou misturar são traços, e nenhum traço sozinho define você. O desenho é o que aparece depois de muitas cartas. O próximo traço ainda está em aberto.",
+    ],
+    outro: "ninguém se desenha sozinho. Quem escreveu com você, leu e respondeu também deixou um traço.",
+    fonte: "Sartre, O Existencialismo é um Humanismo, 1946",
+  },
+]
+
+export const RESUMO: Ideia[] = [
+  { titulo: "Perguntar já é escolher", texto: "A quem você pede ajuda, e como pede, já decide uma parte da resposta." },
+  {
+    titulo: "Quem envia escolhe",
+    texto: "A ferramenta sugere, mas alguém leu, aceitou e enviou. Para Sartre, essa parte é sempre sua.",
+  },
+  {
+    titulo: "Nada vem de fábrica",
+    texto: "“Não sei consolar” descreve o que você fez até aqui. A próxima carta pode mudar a descrição.",
+  },
+  {
+    titulo: "E dá para discordar",
+    texto: "Nem todo mundo parte do mesmo lugar. Para algumas pessoas, a ajuda é o que torna a carta possível.",
+  },
+]
+
+export const VOZES: Citacao[] = [
+  {
+    em: -1,
+    quem: "Sartre, 1946",
+    obra: "O Existencialismo é um Humanismo",
+    fala: "Escolher um conselheiro já é se comprometer.",
+    link: "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm",
+    onde: "Ler no Marxists Internet Archive, em inglês",
+  },
+  {
+    em: 0,
+    quem: "Sartre, 1946",
+    obra: "O Existencialismo é um Humanismo",
+    fala: "O homem não é nada além daquilo que faz de si mesmo.",
+    link: "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm",
+    onde: "Ler no Marxists Internet Archive, em inglês",
+  },
+  {
+    em: 0,
+    quem: "Sartre, 1946",
+    obra: "O Existencialismo é um Humanismo",
+    fala: "Você é livre, portanto escolha, isto é, invente.",
+    nota: "Foi a resposta dele ao aluno que pediu um conselho.",
+    link: "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm",
+    onde: "Ler no Marxists Internet Archive, em inglês",
+  },
+  {
+    em: 0,
+    quem: "Sartre, 1946",
+    obra: "O Existencialismo é um Humanismo",
+    fala: "Ao escolher por si, ele escolhe por todos.",
+    link: "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm",
+    onde: "Ler no Marxists Internet Archive, em inglês",
+  },
+]
+
+export const TONS: Tom[] = [
+  [56, ["#2f4c57", "#678c86", "#203a46", "#dfe6c2", "#628279", "#213c46", "#0c1a22"]],
+  [96, ["#456c72", "#98b6a3", "#2f525c", "#f0f2d2", "#80a090", "#2b4e54", "#102229"]],
+  [118, ["#b3b08d", "#e9e2c4", "#84835e", "#fbf6df", "#c7c19b", "#5a5e46", "#2a3026"]],
+  [152, ["#c6a37a", "#f1ddb8", "#96694c", "#fdf2d8", "#d9b78b", "#6b4a3b", "#331f1e"]],
+  [184, ["#93a98a", "#e6dfbd", "#648063", "#faf4da", "#b4c09b", "#485f4b", "#212f29"]],
+  [214, ["#6b8f88", "#c0d0b8", "#466a66", "#f6f3d8", "#99b5a2", "#335250", "#142a2a"]],
+  [248, ["#7fa39a", "#d3dcc4", "#557b74", "#faf6de", "#a9c1ae", "#3c5f5c", "#183030"]],
+  [276, ["#a6c3bd", "#ebeddc", "#7aa19b", "#fdfbee", "#bfd2c6", "#4b726f", "#1b3535"]],
+  [322, ["#9dbba6", "#eeefd6", "#769a80", "#fffbe6", "#bdd0b3", "#4c6f59", "#1e352b"]],
+  [350, ["#6f9189", "#e2cd9f", "#4c6e68", "#ffe9b6", "#a3b293", "#365650", "#152a28"]],
+  [384, ["#b3c9ae", "#f2eed4", "#8bab89", "#fffdf0", "#cddabd", "#628468", "#26392d"]],
+  [410, ["#cddbc3", "#f6f2e0", "#a5bd9f", "#fffdf4", "#dbe2ca", "#7a977c", "#2d4236"]],
+]

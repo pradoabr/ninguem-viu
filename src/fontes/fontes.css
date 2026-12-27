@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Josefin Sans";
+  font-weight: 300 400;
+  font-display: swap;
+  src: url("./josefin-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./jost.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  font-display: swap;
+  src: url("./im-fell-english-italico.woff2") format("woff2");
+}
