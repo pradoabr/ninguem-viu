@@ -172,6 +172,7 @@ export function* montaVida(
       }
     })
     const amostra = new THREE.WebGLRenderTarget(8, 8)
+    const semParalelo = !renderizador.extensions.has("KHR_parallel_shader_compile")
     if (base.fundo) {
       const feitos = new Set<string>()
       let falta = 0
@@ -189,7 +190,13 @@ export function* montaVida(
           () => falta--,
         )
         renderizador.setRenderTarget(null)
+        if (semParalelo) {
+          const pronta = renderizador.properties.get(mt) as { currentProgram?: { getUniforms(): unknown } }
+          pronta.currentProgram?.getUniforms()
+          base.espera = true
+        }
         yield
+        base.espera = false
       }
       while (falta && base.fundo) {
         base.espera = true
@@ -197,7 +204,7 @@ export function* montaVida(
       }
       base.espera = false
     }
-    const LEVA = !base.prontos.size ? 30 : simples ? 18 : 6
+    const LEVA = semParalelo && base.fundo ? 8 : !base.prontos.size || base.adianta ? 30 : simples ? 18 : 6
     for (let i = 0; i < tudo.length; i += LEVA) {
       const volta: (() => void)[] = []
       const leva = tudo.slice(i, i + LEVA)

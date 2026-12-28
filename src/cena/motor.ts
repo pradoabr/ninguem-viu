@@ -71,6 +71,7 @@ export type Motor = {
   janela?: THREE.WebGLRenderTarget
   fundo?: boolean
   espera?: boolean
+  adianta?: boolean
   indo?: boolean
   rastro: { x: number; y: number; t: number; g: number }[]
   prontos: Map<Mundo, Inst>

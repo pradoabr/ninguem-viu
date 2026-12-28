@@ -8,7 +8,7 @@ import { GARFOS } from "./pensadores/garfos"
 import { MUNDOS, TODOS } from "./pensadores/mundos"
 import { FILA, PORTAIS } from "./pensadores/portais"
 import type { Mundo, Trilhas } from "./pensadores/tipos"
-import { GOLES } from "./pintura/espera"
+import { ETAPAS, GOLES, PINTADA } from "./pintura/espera"
 import { criaSom } from "./som/som"
 import { Abertura, type Fase } from "./telas/Abertura"
 import type { Mao } from "./telas/Baloes"
@@ -23,6 +23,12 @@ import { Vitrine } from "./telas/Vitrine"
 import { calmo, defineCalmo, sistemaPedeCalma } from "./util/movimento"
 import { semViuva } from "./util/texto"
 import "./estilo.css"
+
+const ADIANTA = 17000
+const ADIANTA_SEM_PARALELO = 7000
+const TERMINA = 5000
+const avanco = (prontos: number, desde: number) =>
+  (prontos + 0.92 * (1 - Math.exp((desde - performance.now()) / 1300))) / ETAPAS
 
 export default function NinguemViu() {
   const raiz = useRef<HTMLDivElement>(null)
@@ -295,6 +301,57 @@ export default function NinguemViu() {
       const o = b.obras.get(mundo) ?? ergue(mundo, site)
       b.obras.set(mundo, o)
       let goles = 0
+      const inicio = performance.now()
+      let desde = inicio
+      const estreia = !b.prontos.size
+      const primeira = estreia && !matchMedia("(pointer: coarse)").matches
+      const abre = () => {
+        obraFeita.current = 1
+        const fim = performance.now() + TERMINA
+        const ve = () => {
+          if (saiu) {
+            return
+          }
+          if (obraFeita.current >= PINTADA || performance.now() > fim) {
+            return eu!.ativa()
+          }
+          relogio = window.setTimeout(ve, 60)
+        }
+        relogio = window.setTimeout(ve, 60)
+      }
+      const adiante = () => {
+        const fila = TODOS.filter((m) => m !== mundo)
+        const limite = b.R.extensions.has("KHR_parallel_shader_compile") ? ADIANTA : ADIANTA_SEM_PARALELO
+        b.adianta = true
+        const segue = () => {
+          if (saiu) {
+            b.adianta = false
+            return
+          }
+          const m = fila.find((x) => !b.prontos.has(x))
+          if (!m || performance.now() - inicio > limite) {
+            b.adianta = false
+            return abre()
+          }
+          const t1 = performance.now()
+          const obra = b.obras.get(m) ?? ergue(m, site)
+          b.obras.set(m, obra)
+          b.fundo = true
+          do {
+            b.espera = false
+            const q = obra.next()
+            if (q.done) {
+              b.obras.delete(m)
+              b.prontos.set(m, q.value)
+              desde = performance.now()
+              break
+            }
+          } while (!b.espera && performance.now() - t1 < 30)
+          obraFeita.current = Math.min(0.99, avanco(b.prontos.size, desde))
+          relogio = window.setTimeout(segue, b.espera ? 8 : 0)
+        }
+        segue()
+      }
       const gole = () => {
         if (saiu) {
           return
@@ -304,11 +361,19 @@ export default function NinguemViu() {
         do {
           b.espera = false
           const q = o.next()
-          obraFeita.current = ++goles / GOLES
+          goles++
+          obraFeita.current = primeira ? avanco(0, desde) : Math.min(0.99, goles / GOLES)
           if (q.done) {
             b.obras.delete(mundo)
             b.prontos.set(mundo, (eu = q.value))
-            eu.ativa()
+            if (primeira) {
+              desde = performance.now()
+              adiante()
+            } else if (estreia) {
+              abre()
+            } else {
+              eu.ativa()
+            }
             return
           }
         } while (!b.espera && (goles % 8 || performance.now() - t0 < 40))

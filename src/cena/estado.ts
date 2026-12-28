@@ -47,6 +47,7 @@ export interface Passeio {
   recua: number
   metro: number
   velocidade: number
+  mexeuEm: number
   passo: number
   ritmo: number
   foco: number
@@ -185,6 +186,7 @@ export const novoPasseio = (): Passeio => ({
   recua: 0,
   metro: 0,
   velocidade: 0,
+  mexeuEm: 0,
   passo: 0,
   ritmo: 0,
   foco: 0,

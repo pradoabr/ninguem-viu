@@ -128,6 +128,7 @@ export function montaPonteiro(
   }
 
   const mexe = (e: PointerEvent) => {
+    passeio.mexeuEm = performance.now()
     if (e.pointerType === "mouse") {
       passeio.aponta((passeio.ultX = e.clientX))
     }

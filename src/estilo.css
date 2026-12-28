@@ -89,6 +89,9 @@
   height: 100%;
   display: block;
 }
+.nv-espera .nv-paleta {
+  position: absolute;
+}
 .nv-espera p {
   position: absolute;
   left: 0;

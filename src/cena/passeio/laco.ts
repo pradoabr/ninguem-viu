@@ -59,6 +59,7 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
 
   const voltaNav = () => atravessa.current(doEndereco())
   const pouca = matchMedia("(pointer: coarse)").matches
+  const semParalelo = !base.R.extensions.has("KHR_parallel_shader_compile")
   const PASSEIO = pouca ? 6 : 4.4
   const ARRANCA = pouca ? 4.8 : 3.4
   passeio.antes = performance.now()
@@ -105,9 +106,9 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
 
     {
       const q = agora - passeio.antes
-      if (!aparelho.certo && q < 250 && !base.obras.size && agora - passeio.chegueiEm > 2500) {
+      if (!aparelho.certo && q < 3000 && !base.obras.size && agora - passeio.chegueiEm > 2500) {
         aparelho.soma += q
-        if (++aparelho.n >= 50) {
+        if (++aparelho.n >= 50 || (aparelho.n >= 6 && aparelho.soma > 2500)) {
           const m = aparelho.soma / aparelho.n
           aparelho.n = aparelho.soma = 0
           if (aparelho.antes && m > aparelho.antes * 0.9) {
@@ -332,8 +333,11 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
     const pressa = esc && !alem
     const calma =
       !passeio.voo && !passeio.viagem && !passeio.recomeco && Math.abs(passeio.velocidade) < 0.2 && abertoRef.current < 0
-    if (pressa || (calma && agora - passeio.chegueiEm > 900 && ++vez % 3 === 0)) {
-      passeio.constroi(pressa ? (PORTAIS[esc].id as Mundo) : null, pressa ? (pouca ? 22 : 8) : 5)
+    const naCapa = !!prologo.current?.capa
+    const corrida = naCapa && !semParalelo
+    const quieta = calma && (naCapa || !prologo.current) && agora - passeio.mexeuEm > 700 && agora - passeio.chegueiEm > 900
+    if (pressa || corrida || (quieta && ++vez % 3 === 0)) {
+      passeio.constroi(pressa ? (PORTAIS[esc].id as Mundo) : null, pressa ? (pouca ? 22 : 8) : corrida ? 12 : 5)
     }
 
     if (pouca) {
