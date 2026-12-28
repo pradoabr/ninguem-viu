@@ -58,7 +58,9 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
   }
 
   const voltaNav = () => atravessa.current(doEndereco())
-  const PASSEIO = 4.4
+  const pouca = matchMedia("(pointer: coarse)").matches
+  const PASSEIO = pouca ? 6 : 4.4
+  const ARRANCA = pouca ? 4.8 : 3.4
   passeio.antes = performance.now()
 
   const laco = (agora: number) => {
@@ -189,7 +191,7 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
       const q = passeio.viagem.para - passeio.viagem.y
       const longe = Math.abs(q)
       const quer = Math.sign(q) * Math.min(PASSEIO, Math.sqrt(2 * 2.6 * longe))
-      passeio.viagem.v += limita(quer - passeio.viagem.v, -5 * dt, 3.4 * dt * (Math.sign(q) < 0 ? 1.5 : 1))
+      passeio.viagem.v += limita(quer - passeio.viagem.v, -5 * dt, ARRANCA * dt * (Math.sign(q) < 0 ? 1.5 : 1))
       if (Math.sign(q) < 0) {
         passeio.viagem.v = Math.max(passeio.viagem.v, quer)
       } else {
@@ -276,7 +278,8 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
           (1 - passeio.quietaP),
         passeio.ritmoDesl * 0.9,
       )
-      passeio.passo += dt * (3 + 2.7 * k + 5.5 * passeio.corre) * faixa(k, 0.02, 0.25)
+      const ligeira = pouca && passeio.viagem ? 1 + 0.26 * faixa(Math.abs(passeio.velocidade), 4.4, 6) : 1
+      passeio.passo += dt * (3 + 2.7 * k + 5.5 * passeio.corre) * faixa(k, 0.02, 0.25) * ligeira
     }
     passeio.ritmo += (limita((anda / dt) * 0.35) - passeio.ritmo) * (1 - Math.exp(-dt * 5))
     balancoMouse.lerp(mouse, 1 - Math.exp(-dt * 1.3))
@@ -371,7 +374,6 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
   })
 
   let vez = 0
-  const pouca = matchMedia("(pointer: coarse)").matches
 
   passeio.constroi = (qual: Mundo | null, ms: number) => {
     const m = qual ?? (["kant", ...(pouca ? [] : TODOS.slice(1))] as Mundo[]).find((x) => !base.prontos.has(x))
