@@ -92,7 +92,8 @@ ${COMUM} uniform sampler2D uJan;
       }
       const roda = g.children.slice() as THREE.Mesh[]
       const boca = fazBoca(new THREE.CircleGeometry(4.25, 48), 0)
-      boca.position.y = 10.6
+      boca.position.set(0, 10.6, -1.6)
+      boca.scale.setScalar(1.08)
       g.add(boca)
       const pe = poe(
         new THREE.LatheGeometry(
@@ -124,6 +125,8 @@ ${COMUM} uniform sampler2D uJan;
         abre: (k) => {
           pe.position.y = -7.5 * k
           boca.position.y = mix(10.6, 3.5, k)
+          boca.position.z = -1.6 * (1 - k)
+          boca.scale.setScalar(mix(1.08, 1, k))
           roda.forEach((q, j) => {
             q.position.y = boca.position.y
             q.scale.setScalar(mix(1, 4.6 / [4.6, 3.3, 2.3][j], k))
