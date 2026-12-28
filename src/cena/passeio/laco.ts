@@ -94,6 +94,9 @@ export function montaLaco(cenario: Base & Terreno & Rastro & Aguada & Caminhada 
         }
       }
     }
+    if (passeio.alcAntes && Math.abs(alcance() - passeio.alcAntes) > 4) {
+      passeio.mede()
+    }
     if (innerWidth === passeio.largura) {
       passeio.yGuarda = scrollY
     }
