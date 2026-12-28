@@ -12,6 +12,7 @@ import {
 } from "../../caminho/relevo"
 import { lugar } from "../../caminho/trilho"
 import type { Base } from "../contexto"
+import { calmo } from "../../util/movimento"
 import { TRAJETO } from "../motor"
 import { CENA, MUNDOS } from "../../pensadores/mundos"
 import { PORTAIS } from "../../pensadores/portais"
@@ -123,7 +124,6 @@ export function montaTerreno(cenario: Base) {
     return -9
   }
 
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)")
   const cena = new THREE.Scene()
   cena.updateMatrixWorld = (forca) => poeNoLugar(cena, forca)
   const cam = new THREE.PerspectiveCamera(55, 1, 0.1, 420)

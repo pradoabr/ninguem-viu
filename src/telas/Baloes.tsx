@@ -6,6 +6,7 @@ import { NO_Y, pintaBalao, pintaMorro } from "../pintura/balao"
 import { PINTOR } from "../pintura/emblemas"
 import { Pintado } from "./Pintado"
 import { limita, mix, suave } from "../util/conta"
+import { calmo } from "../util/movimento"
 import { semViuva } from "../util/texto"
 
 const CRONO = ["confucio", "platao", "maquiavel", "montaigne", "kant", "schopenhauer", "nietzsche", "sartre"]
@@ -50,7 +51,6 @@ export function Baloes({
     const el = caixa.current!
     const nv = el.closest(".nv")!
     const li = el.closest("li")!
-    const calmo = matchMedia("(prefers-reduced-motion: reduce)")
     const baloes = [...el.querySelectorAll<HTMLElement>(".nv-balao")]
     const corpos = baloes.map((b) => b.querySelector<HTMLElement>("i")!)
     const ela = el.querySelector<HTMLElement>(".nv-ela")!

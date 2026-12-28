@@ -6,6 +6,7 @@ import { pintaGravura } from "../pintura/gravura"
 import { folhaDoLivro } from "../pintura/livro"
 import { Pintado } from "./Pintado"
 import { limita, suave } from "../util/conta"
+import { calmo } from "../util/movimento"
 import { semViuva } from "../util/texto"
 
 const TIRAS_DO_LIVRO = 9
@@ -49,7 +50,7 @@ export function LivroFrases({ vozes, id, som }: { vozes: Citacao[]; id: string; 
       return
     }
     som()
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || livro.current?.closest(".nv-simples")) {
+    if (calmo.matches || livro.current?.closest(".nv-simples")) {
       return setN(para)
     }
     setVai({ de: n, para })

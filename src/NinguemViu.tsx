@@ -20,6 +20,7 @@ import { Marca } from "./telas/Marca"
 import { Painel } from "./telas/Painel"
 import { TextoCorrido, TextoEscondido } from "./telas/TextoDoCaminho"
 import { Vitrine } from "./telas/Vitrine"
+import { calmo, defineCalmo, sistemaPedeCalma } from "./util/movimento"
 import { semViuva } from "./util/texto"
 import "./estilo.css"
 
@@ -66,7 +67,7 @@ export default function NinguemViu() {
   passaRef.current = passaVista
   const entraVista = (i: number) => {
     som.current?.portal()
-    return raiz.current!.classList.contains("nv-simples") || matchMedia("(prefers-reduced-motion: reduce)").matches
+    return raiz.current!.classList.contains("nv-simples") || calmo.matches
       ? i || simples
         ? vai(PORTAIS[i].id as Mundo)
         : irPara.current(66, 11)
@@ -105,7 +106,7 @@ export default function NinguemViu() {
     if (!p?.capa || !raiz.current!.classList.contains("nv-pronto")) {
       return
     }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (calmo.matches) {
       return acabaPrologo()
     }
     p.capa = false
@@ -142,6 +143,15 @@ export default function NinguemViu() {
       }),
     )
   }
+
+  const [quieto, setQuieto] = useState(calmo.matches)
+  const trocaCalmo = () => {
+    defineCalmo(!calmo.matches)
+    setQuieto(calmo.matches)
+  }
+  useEffect(() => {
+    raiz.current!.classList.toggle("nv-calmo", quieto)
+  }, [quieto])
 
   const abertoRef = useRef(-1)
   abertoRef.current = aberto
@@ -402,7 +412,7 @@ export default function NinguemViu() {
         <main className="nv-palco">
           <canvas ref={tela} aria-hidden="true" />
           <Espera feito={obraFeita} />
-          {fase !== "fim" && <Abertura fase={fase} capaRef={capaRef} contoRef={contoRef} comeca={comeca} pula={pulaAbertura} />}
+          {fase !== "fim" && <Abertura fase={fase} capaRef={capaRef} contoRef={contoRef} comeca={comeca} pula={pulaAbertura} quieto={quieto} trocaCalmo={trocaCalmo} />}
           <header ref={abertura} className="nv-abertura" style={fase === "capa" ? { opacity: 0 } : undefined}>
             <h1>
               <Marca />
@@ -424,7 +434,7 @@ export default function NinguemViu() {
               onFocus={() => escolhe.current(i)}
               onClick={() => {
                 som.current?.portal()
-                return raiz.current!.classList.contains("nv-simples") || matchMedia("(prefers-reduced-motion: reduce)").matches
+                return raiz.current!.classList.contains("nv-simples") || calmo.matches
                   ? i || simples
                     ? vai(p.id as Mundo)
                     : irPara.current(66, 11)
@@ -515,6 +525,11 @@ export default function NinguemViu() {
             ))}
           <Painel mundo={mundo} aberto={aberto} som={som} segue={() => avanca.current(1)} />
           <nav className="nv-menu" aria-label="Opções">
+            {sistemaPedeCalma() && !simples && (
+              <button className="nv-troca-calmo" onClick={trocaCalmo}>
+                {quieto ? "Ativar animações" : "Desativar animações"}
+              </button>
+            )}
             <button
               className="nv-ao-inicio"
               onClick={() => {
