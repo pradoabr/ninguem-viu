@@ -40,7 +40,7 @@ ${COMUM} uniform vec3 uCor;
     vec3 filme=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+n*1.5+r*1.1+a*.16));
     filme=mix(vec3(.97,.98,1.),vec3(.62,.60,.80)+.34*(filme-.5),.72);
     float luz=brilho(r,a,2.25,.62,.90)+.55*brilho(r,a,-.80,.34,.92);
-    float f=(.03*(1.-pele)+.34*pele*(.55+.75*n))*corpo;
+    float f=(.04*(1.-pele)+.44*pele*(.55+.75*n))*corpo;
     vec3 c=mix(filme,vec3(1.),clamp(luz*1.2,0.,1.));
     f=max(f,luz*.8*corpo);
     f*=uA1;
@@ -70,7 +70,7 @@ ${COMUM} uniform vec3 uCor;
 
   const cerca = (j: number, dt: number, mm: number) => {
     if (anelJ !== j) {
-      anelT -= dt * 3.6
+      anelT -= dt * 7
       if (anelT <= 0) {
         anelT = 0
         anelJ = j
@@ -83,7 +83,7 @@ ${COMUM} uniform vec3 uCor;
         anelM.uniforms.uCor.value.set(PORTAIS[j].cor[1])
       }
     } else {
-      anelT = Math.min(1, anelT + dt * 1.1)
+      anelT = Math.min(1, anelT + dt * 2.4)
     }
     const surge = suave(anelT)
     anel.scale.setScalar(anel.userData.e * (calmo.matches ? 1 : 0.9 + 0.1 * surge))
